@@ -1,0 +1,17 @@
+{
+  "name": "the-road-we-drew",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "score": "node tools/score.cjs",
+    "render": "node tools/export.cjs",
+    "cover": "node tools/cover.cjs",
+    "proofs": "node tools/proofs.cjs",
+    "watch": "node tools/watch.cjs",
+    "verify": "node tools/verify.cjs"
+  },
+  "devDependencies": {
+    "playwright": "1.62.1",
+    "@napi-rs/canvas": "0.1.100"
+  }
+}

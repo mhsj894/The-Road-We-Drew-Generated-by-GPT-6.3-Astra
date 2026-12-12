@@ -1,0 +1,126 @@
+{
+  "duration": 200,
+  "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 SUPER (0x00002783) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "comparisons": [
+    {
+      "t": 3,
+      "avgRGBDifference": 0.964
+    },
+    {
+      "t": 16.1,
+      "avgRGBDifference": 0.835
+    },
+    {
+      "t": 17.2,
+      "avgRGBDifference": 1.299
+    },
+    {
+      "t": 19.1,
+      "avgRGBDifference": 0.764
+    },
+    {
+      "t": 25,
+      "avgRGBDifference": 0.366
+    },
+    {
+      "t": 33,
+      "avgRGBDifference": 0.069
+    },
+    {
+      "t": 39,
+      "avgRGBDifference": 0.076
+    },
+    {
+      "t": 46.4,
+      "avgRGBDifference": 2.448
+    },
+    {
+      "t": 56.9,
+      "avgRGBDifference": 4.405
+    },
+    {
+      "t": 70.2,
+      "avgRGBDifference": 4.383
+    },
+    {
+      "t": 71.5,
+      "avgRGBDifference": 4.178
+    },
+    {
+      "t": 84.1,
+      "avgRGBDifference": 5.313
+    },
+    {
+      "t": 91.2,
+      "avgRGBDifference": 3.613
+    },
+    {
+      "t": 95.4,
+      "avgRGBDifference": 4.46
+    },
+    {
+      "t": 100,
+      "avgRGBDifference": 5.041
+    },
+    {
+      "t": 109.7,
+      "avgRGBDifference": 2.893
+    },
+    {
+      "t": 124,
+      "avgRGBDifference": 4.904
+    },
+    {
+      "t": 135.8,
+      "avgRGBDifference": 4.762
+    },
+    {
+      "t": 141.2,
+      "avgRGBDifference": 4.999
+    },
+    {
+      "t": 148.4,
+      "avgRGBDifference": 4.27
+    },
+    {
+      "t": 149.9,
+      "avgRGBDifference": 4.083
+    },
+    {
+      "t": 151.2,
+      "avgRGBDifference": 4.011
+    },
+    {
+      "t": 164.4,
+      "avgRGBDifference": 4.183
+    },
+    {
+      "t": 178.2,
+      "avgRGBDifference": 3.907
+    },
+    {
+      "t": 182.1,
+      "avgRGBDifference": 3.695
+    },
+    {
+      "t": 184.3,
+      "avgRGBDifference": 3.322
+    },
+    {
+      "t": 188.5,
+      "avgRGBDifference": 3.335
+    },
+    {
+      "t": 193.5,
+      "avgRGBDifference": 2.883
+    },
+    {
+      "t": 197.9,
+      "avgRGBDifference": 0.141
+    },
+    {
+      "t": 199.9,
+      "avgRGBDifference": 0
+    }
+  ]
+}

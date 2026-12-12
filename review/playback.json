@@ -1,0 +1,34 @@
+{
+  "statusLog": [
+    {
+      "event": "play",
+      "at": 0
+    },
+    {
+      "event": "playing",
+      "at": 0
+    },
+    {
+      "event": "pause",
+      "at": 200
+    },
+    {
+      "event": "ended",
+      "at": 200
+    }
+  ],
+  "width": 1920,
+  "height": 1080,
+  "time": 200,
+  "elapsed": 200.16,
+  "ended": true,
+  "totalVideoFrames": 6000,
+  "droppedVideoFrames": 0,
+  "corruptedVideoFrames": 0,
+  "decodedAudioBytes": 6348509,
+  "controls": {
+    "paused": true,
+    "replayed": true,
+    "muted": true
+  }
+}

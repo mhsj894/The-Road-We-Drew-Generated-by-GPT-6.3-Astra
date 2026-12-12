@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>一路成形 · THE ROAD WE DREW</title>
+<meta name="description" content="一路成形 · The Road We Drew — 六代鹈鹕与一条在轮下生长的河岸路。200 秒原创代码动画短片。">
+<meta property="og:title" content="一路成形 · The Road We Drew">
+<meta property="og:type" content="video.other">
+<meta property="og:image" content="https://mhsj894.github.io/The-Road-We-Drew-Generated-by-GPT-6.3-Astra/film/cover.jpg">
+<meta property="og:url" content="https://mhsj894.github.io/The-Road-We-Drew-Generated-by-GPT-6.3-Astra/">
+<link rel="icon" href="data:,">
+<style>
+:root{color-scheme:dark;--paper:#fff5db;--gold:#ffc481;--rail:#384251}
+*{box-sizing:border-box}
+body{margin:0;background:#090e19;color:var(--paper);font:14px/1.4 system-ui,"Microsoft YaHei",sans-serif;display:grid;place-content:center;min-height:100svh}
+main{width:min(100vw,calc((100svh - 62px) * 16 / 9),1920px);margin:auto}
+video{width:100%;aspect-ratio:16/9;display:block;object-fit:contain;background:#090e19;cursor:pointer}
+nav{display:flex;align-items:center;width:100%;gap:clamp(5px,1.15vw,20px);padding:0 16px;height:62px}
+nav a,button{background:none;display:inline-flex;align-items:center;justify-content:center;border:0;color:inherit;font:inherit;cursor:pointer;padding:0;min-width:32px;min-height:40px}
+nav a:hover,button:hover{color:var(--gold)}
+nav a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.68;stroke-linecap:round;stroke-linejoin:round}
+#play{gap:10px;color:#ffda98;letter-spacing:.16em;min-width:75px}
+#play svg{fill:currentColor;stroke:none;width:17px}
+#time{font:13px/1.2 "Segoe UI",system-ui;font-variant-numeric:tabular-nums;white-space:nowrap;color:#b2bac8}
+input{flex:1;min-width:40px;height:28px;appearance:none;background:linear-gradient(90deg,var(--gold) var(--v,0%),var(--rail) var(--v,0%))center / 100% 3px no-repeat;cursor:pointer}
+input::-webkit-slider-thumb{appearance:none;background:#ffdfab;width:11px;height:11px;border-radius:99px;box-shadow:0 0 0 2px #131a2860}
+input::-moz-range-thumb{background:#ffdfab;width:11px;height:11px;border:none;border-radius:99px}
+main:fullscreen{width:100%;height:100%;background:#000;display:grid;place-content:center}
+main:fullscreen video{width:100vw;height:100vh}
+main:fullscreen nav{display:none}main:fullscreen.live video{cursor:none}
+@media(max-width:380px){#replay{display:none}nav a,button{min-width:25px}}
+@media(max-width:560px){nav{padding:0 6px}#play span{display:none}#play{min-width:32px}#time{font-size:11px}svg{width:18px}}
+</style>
+<main>
+ <video preload="auto" playsinline poster="film/cover.jpg" aria-label="一路成形，三分二十秒动画短片"></video>
+ <nav aria-label="放映控制">
+  <button id="play" title="播放或暂停（空格）"><svg viewBox="0 0 24 24"><path d="M5 3L21 12L5 21Z"/></svg><span>放映</span></button>
+  <output id="time">0:00 / 3:20</output>
+  <input min="0" max="200" step="0.01" value="0" type="range" aria-label="影片进度">
+  <button id="replay" aria-label="从头重播" title="从头重播"><svg viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"/></svg></button>
+  <button id="sound" aria-label="静音" title="声音（M）"><svg viewBox="0 0 24 24"><path d="M11 4L5 9H2v6h3l6 5ZM15 9Q18 12 15 15M18 5Q25 12 18 19"/></svg></button>
+  <a href="https://github.com/mhsj894/The-Road-We-Drew-Generated-by-GPT-6.3-Astra/releases/download/v1.0.0/The_Road_We_Drew.mp4" title="下载原版 MP4" aria-label="下载原版 MP4"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></a>
+  <a href="https://github.com/mhsj894/The-Road-We-Drew-Generated-by-GPT-6.3-Astra" target="_blank" rel="noopener" aria-label="GitHub 源码" title="GitHub 源码"><svg viewBox="0 0 24 24"><path d="m8 6-6 6 6 6m8-12 6 6-6 6m-2-15-4 18"/></svg></a>
+  <button id="expand" aria-label="全屏" title="全屏（F）"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>
+ </nav>
+</main>
+<script>
+const $=s=>document.querySelector(s),v=$('video'),rail=$('input'),title=$('#play span'),stage=$('main')
+function sync(){
+ const t=v.currentTime
+ rail.value=t
+ rail.style.setProperty('--v',(t*.5)+'%')
+ $('#time').value=Math.floor(t/60)+':'+('0'+Math.floor(t%60)).slice(-2)+' / 3:20'
+ title.textContent=v.ended?'重映':v.paused?t?'继续':'放映':'暂停'
+ $('#play path').setAttribute('d',v.paused?'M5 3L21 12L5 21Z':'M5 3H10V21H5ZM14 3H19V21H14Z')
+ stage.classList.toggle('live',!v.paused)
+}
+function toggle(){if(v.paused)v.play();else v.pause()}
+function full(){if(document.fullscreenElement)document.exitFullscreen();else if(stage.requestFullscreen)stage.requestFullscreen();else v.webkitEnterFullscreen?.()}
+for(let ev of ['play','timeupdate','pause','ended','seeked','loadedmetadata'])v.addEventListener(ev,sync)
+$('#play').onclick=v.onclick=toggle
+$('#expand').onclick=full
+$('#replay').onclick=()=>{v.currentTime=0;v.play()}
+$('#sound').onclick=()=>{
+ v.muted=!v.muted
+ $('#sound path').setAttribute('d','M11 4L5 9H2v6h3l6 5Z'+(v.muted?'M16 9L22 15M16 15L22 9':'M15 9Q18 12 15 15M18 5Q25 12 18 19'))
+ $('#sound').setAttribute('aria-label',v.muted?'取消静音':'静音')
+}
+rail.oninput=()=>{v.currentTime=Number(rail.value);sync()}
+document.addEventListener('keydown',e=>{
+ if(e.altKey||e.metaKey||e.ctrlKey)return
+ if(e.code==='Space'){e.preventDefault();toggle()}
+ if(e.code==='KeyF')full()
+ if(e.code==='KeyM')$('#sound').click()
+ if(e.code==='ArrowLeft'||e.code==='ArrowRight'){e.preventDefault();v.currentTime=Math.max(0,Math.min(200,v.currentTime+(e.code==='ArrowLeft'?-5:5)))}
+})
+// The release bundle contains the master. A clone can also play offline using the web copy.
+let webCopy=location.protocol!=='file:'
+v.onerror=()=>{
+ if(!webCopy){webCopy=true;v.src='film/preview.mp4';return}
+ title.textContent='无法加载'
+}
+v.src=webCopy?'film/preview.mp4':'film/The_Road_We_Drew.mp4'
+</script>
+</html>

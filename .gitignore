@@ -1,0 +1,12 @@
+node_modules/
+film/The_Road_We_Drew.mp4
+*.zip
+*.h264
+*.tmp
+review/check*.jpg
+review/sample.jpg
+review/still*.jpg
+.DS_Store
+Thumbs.db
+.env
+.env.*
