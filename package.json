@@ -1,8 +1,10 @@
 {
   "name": "the-road-we-drew",
   "private": true,
-  "version": "1.0.0",
+  "version": "2.0.0",
   "scripts": {
+    "skin": "node tools/skin.cjs",
+    "lineup": "node tools/lineup.cjs",
     "score": "node tools/score.cjs",
     "render": "node tools/export.cjs",
     "cover": "node tools/cover.cjs",

@@ -25,7 +25,7 @@ const {open}=require('./browser.cjs'),fs=require('node:fs'),{pathToFileURL}=requ
      let c=surface(480,270).getContext('2d',{willReadFrequently:true})
      function pixels(el){c.drawImage(el,0,0,480,270);return c.getImageData(0,0,480,270).data}
      let comparisons=[]
-     for(let t of [3,16.1,17.2,19.1,25,33,39,46.4,56.9,70.2,71.5,84.1,91.2,95.4,100,109.7,124,135.8,141.2,148.4,149.9,151.2,164.4,178.2,182.1,184.3,188.5,193.5,197.9,199.9]){
+     for(let t of [3,16.1,17.2,19.1,25,33,39,46.4,56.9,70.2,71.5,84.1,91.2,95.4,100,109.7,124,131.2,135.8,141.2,148.4,149.9,151.2,159.4,164.4,178.2,182.1,184.3,188.5,193.5,197.9,199.9]){
        await new Promise(ok=>{v.onseeked=ok;v.currentTime=t+.009})
        frame(t)
        const a=pixels(out),b=pixels(v)

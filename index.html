@@ -33,14 +33,14 @@ main:fullscreen nav{display:none}main:fullscreen.live video{cursor:none}
 @media(max-width:560px){nav{padding:0 6px}#play span{display:none}#play{min-width:32px}#time{font-size:11px}svg{width:18px}}
 </style>
 <main>
- <video preload="auto" playsinline poster="film/cover.jpg" aria-label="一路成形，三分二十秒动画短片"></video>
+ <video preload="auto" playsinline poster="film/cover.jpg?v=2" aria-label="一路成形，三分二十秒动画短片"></video>
  <nav aria-label="放映控制">
   <button id="play" title="播放或暂停（空格）"><svg viewBox="0 0 24 24"><path d="M5 3L21 12L5 21Z"/></svg><span>放映</span></button>
   <output id="time">0:00 / 3:20</output>
   <input min="0" max="200" step="0.01" value="0" type="range" aria-label="影片进度">
   <button id="replay" aria-label="从头重播" title="从头重播"><svg viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"/></svg></button>
   <button id="sound" aria-label="静音" title="声音（M）"><svg viewBox="0 0 24 24"><path d="M11 4L5 9H2v6h3l6 5ZM15 9Q18 12 15 15M18 5Q25 12 18 19"/></svg></button>
-  <a href="https://github.com/mhsj894/The-Road-We-Drew-Generated-by-GPT-6.3-Astra/releases/download/v1.0.0/The_Road_We_Drew.mp4" title="下载原版 MP4" aria-label="下载原版 MP4"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></a>
+  <a href="https://github.com/mhsj894/The-Road-We-Drew-Generated-by-GPT-6.3-Astra/releases/download/v2.0.0/The_Road_We_Drew.mp4" title="下载原版 MP4" aria-label="下载原版 MP4"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></a>
   <a href="https://github.com/mhsj894/The-Road-We-Drew-Generated-by-GPT-6.3-Astra" target="_blank" rel="noopener" aria-label="GitHub 源码" title="GitHub 源码"><svg viewBox="0 0 24 24"><path d="m8 6-6 6 6 6m8-12 6 6-6 6m-2-15-4 18"/></svg></a>
   <button id="expand" aria-label="全屏" title="全屏（F）"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>
  </nav>
@@ -76,11 +76,17 @@ document.addEventListener('keydown',e=>{
  if(e.code==='ArrowLeft'||e.code==='ArrowRight'){e.preventDefault();v.currentTime=Math.max(0,Math.min(200,v.currentTime+(e.code==='ArrowLeft'?-5:5)))}
 })
 // The release bundle contains the master. A clone can also play offline using the web copy.
-let webCopy=location.protocol!=='file:'
+let webCopy=location.protocol!=='file:',retried=false
+const webFilm='film/preview.mp4?v=2',masterFilm='film/The_Road_We_Drew.mp4'
+const cue=location.hash.match(/^#t=(\d+(?:\.\d+)?)$/)
+v.addEventListener('loadedmetadata',()=>{
+ if(cue&&Number(cue[1])<v.duration)v.currentTime=Number(cue[1])
+ if(!webCopy){const a=$('nav a');a.href=masterFilm;a.download='The_Road_We_Drew.mp4'}
+},{once:true})
 v.onerror=()=>{
- if(!webCopy){webCopy=true;v.src='film/preview.mp4';return}
+ if(!retried){retried=true;webCopy=!webCopy;v.src=webCopy?webFilm:masterFilm;return}
  title.textContent='无法加载'
 }
-v.src=webCopy?'film/preview.mp4':'film/The_Road_We_Drew.mp4'
+v.src=webCopy?webFilm:masterFilm
 </script>
 </html>

@@ -6,8 +6,8 @@ async function cover(){
    await page.goto(pathToFileURL('render.html')+'?batch')
    let data=await page.evaluate(()=>{
       initStage(1920,1080)
-      let t=161.74,L=lens(t)
-      Object.assign(L,{yaw:.072,cx:x5(t)-1.881,w:8.66,h:1.53,pitch:.098})
+      let t=161.22,L=lens(t)
+      Object.assign(L,{yaw:.072,cx:x5(t)-1.881,w:8.66,h:1.724,pitch:.098,tele:0})
       showStage(t,L)
       let wash=p.createLinearGradient(0,0,1380,0)
       wash.addColorStop(0,'#0b122bf2');wash.addColorStop(.47,'#141939dc');wash.addColorStop(.71,'#171d3d63');wash.addColorStop(1,'#191b3300')

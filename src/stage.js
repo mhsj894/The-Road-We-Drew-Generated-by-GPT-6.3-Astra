@@ -21,9 +21,10 @@ function loft(profile,n,faceted=false){
  geo.computeVertexNormals()
  return geo
 }
+let shoot
 function initStage(width,height){
  gl=new T.WebGLRenderer({antialias:true,alpha:false,powerPreference:'high-performance'})
- gl.setSize(width,height,false);gl.shadowMap.enabled=true;gl.shadowMap.type=T.PCFSoftShadowMap
+ gl.setSize(width,height,false);shoot=makeLens(width,height);gl.shadowMap.enabled=true;gl.shadowMap.type=T.PCFSoftShadowMap
  scene=new T.Scene();cam=new T.PerspectiveCamera(29,16/9,.055,180)
  scene.fog=new T.FogExp2('#e5f1f0',.019)
  scene.background=C('#badddf')
@@ -42,7 +43,7 @@ function initStage(width,height){
  cache.rough.computeVertexNormals()
  let sm=surface(128,128),old=p;p=sm.getContext('2d');glow(64,64,64,'#190e25c5');p=old
  paint={soft:new T.MeshStandardMaterial({roughness:.73}),hard:new T.MeshStandardMaterial({roughness:.65,flatShading:true}),metal:new T.MeshStandardMaterial({roughness:.255,metalness:.32}),light:new T.MeshBasicMaterial({fog:false}),contact:new T.MeshBasicMaterial({map:new T.CanvasTexture(sm),transparent:true,depthWrite:false}),wet:new T.MeshStandardMaterial({roughness:.17,metalness:.12,transparent:true,opacity:.82,depthWrite:false})}
- paint.paving=grain(false);paint.plank=grain(true)
+ paint.paving=surfaceMaterial(false);paint.plank=surfaceMaterial(true)
  cache.plane=new T.PlaneGeometry();sets=new Map()
  stack=[new T.Matrix4()]
  backdrop=typeof makeValley=='function'?makeValley(scene):()=>{}
@@ -101,44 +102,46 @@ function project(x,y,z){
  return [(v.x+1)*960,(1-v.y)*540,v.z]
 }
 function setupShot(t,L){
+ cam.fov=mix(29,13,L.tele||0);cam.updateProjectionMatrix()
  let {cx,w,h,yaw,pitch}=L,dist=w*.5/(Math.tan(cam.fov*Math.PI/360)*cam.aspect)
  cam.position.set(cx+sin(yaw)*cos(pitch)*dist,h+sin(pitch)*dist,cos(yaw)*cos(pitch)*dist)
  cam.lookAt(cx,h,0);cam.updateMatrixWorld()
- let dusk=S(120,146,t),night=S(143,165,t)
- scene.fog.color.copy(rampColor(t,111,'#daeeef',138,'#ffc696',154,'#bb91bc',172,'#667baa'))
- scene.fog.density=.0178-.006*S(172,180,t)
- skylight.color.copy(rampColor(t,119,'#fffafd',140,'#ffebdf',163,'#b5ccff'));skylight.groundColor.copy(rampColor(t,110,'#f2b490',140,'#f59e7c',163,'#ac8db7'))
- skylight.intensity=1.64+.29*night
- sun.position.set(cx+7-14*S(132,161,t),15-7*dusk,8);sun.target.position.set(cx,0,0)
- sun.color.copy(rampColor(t,114,'#fff2d5',141,'#ffbe75',162,'#d1e7ff'));sun.intensity=2.23-.74*night
- rim.position.set(cx+7,6,-8);rim.target.position.set(cx,1,0);rim.color.copy(rampColor(t,113,'#fff1ca',142,'#ffae68',169,'#ffc6ad'));rim.intensity=1.54+1.67*dusk
+ let dusk=S(114,143,t),night=S(150,180,t)
+ scene.fog.color.copy(rampColor(t,111,'#daeeef',138,'#e7c4a3',154,'#d7aba0',172,'#dab6a1'))
+ scene.fog.density=.0178-.004*S(114,138,t)
+ skylight.color.copy(rampColor(t,119,'#fffafd',140,'#d5dcef',163,'#c4d0eb'));skylight.groundColor.copy(rampColor(t,110,'#f2b490',140,'#c8997a',163,'#ce9c7b'))
+ skylight.intensity=1.64+.24*dusk+.235*night
+ sun.position.set(cx+7-2*dusk,15-11*dusk-1.8*night,8-19*dusk);sun.target.position.set(cx,0,0)
+ sun.color.copy(rampColor(t,114,'#fff2d5',141,'#ffe2c3',162,'#ffc083'));sun.intensity=2.23+.43*dusk+.55*night
+ rim.position.set(cx+7-15*dusk,6,-8+16*dusk);rim.target.position.set(cx,1,0);rim.color.copy(rampColor(t,113,'#fff1ca',142,'#ffe1cf',169,'#e3dcf7'));rim.intensity=1.54-.795*dusk+.48*(L.tele||0)
  backdrop(t,L)
 }
 function showStage(t,L,alpha=1){
  setupShot(t,L)
  for(let b of sets.values())b.count=0
  for(let b of cloth.values())b.visible=false
+ natural.clear()
  cutouts.forEach(o=>o.mesh.visible=false)
  root=level
  let cast=actors(t)
  drawRoad(t,L,cast)
  root=actors3
  let lamp=lightPosition(t)
- bulb.position.fromArray(lamp);bulb.intensity=5.65*S(129,144,t)*(1-S(191,196,t))
+ bulb.position.fromArray(lamp);bulb.intensity=3.6*S(129,144,t)*(1-S(191,196,t))
  for(let o of cast){
   let bike=chassis(o)
   for(let i of [-1,1])shadow(o.x+AX*i,bike.y+AX*i*bike.angle,o.z,.84,.33)
   shadow(o.x,bike.y,o.z,2.82,1.15)
-  if(o.g<3)cutout(o,bike);else bird3(o,bike,lamp)
+  if(o.g<3)cutout(o,bike);else if(o.g===3)bird3(o,bike,lamp);else natural.pose(o,bike,lamp)
  }
  if(t>114)drawLamp(t,lamp)
  for(let b of sets.values()){b.visible=!!b.count;if(b.count){b.instanceMatrix.needsUpdate=true;b.instanceColor.needsUpdate=true}}
  let fade=S(191.04,196.88,t)
  if(fade>0){
-   actors3.visible=false;gl.render(scene,cam);p.drawImage(gl.domElement,0,0,W,H);actors3.visible=true
+   actors3.visible=false;shoot(t,L);p.drawImage(gl.domElement,0,0,W,H);actors3.visible=true
  }
  if(fade<1){
-   gl.render(scene,cam);save();p.globalAlpha=(1-fade)*alpha;p.drawImage(gl.domElement,0,0,W,H)
+   shoot(t,L);save();p.globalAlpha=(1-fade)*alpha;p.drawImage(gl.domElement,0,0,W,H)
    if(t>=126){
      let [x,y,d]=project(...lamp)
      if(d<1&&x>-550&&x<W+550){p.globalCompositeOperation='lighter';p.globalAlpha*=S(126,145,t);glow(x,y,1370/L.w,'#ff8e2057');glow(x,y,525/L.w,'#fff18e69')}

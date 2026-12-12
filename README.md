@@ -2,7 +2,7 @@
 
 **03:20　·　1920 × 1080　·　30 fps　·　立体声**
 
-[**▶ Watch the film · 在线放映**](https://mhsj894.github.io/The-Road-We-Drew-Generated-by-GPT-6.3-Astra/)　 ·　 [**Original MP4 · 原版成片**](https://github.com/mhsj894/The-Road-We-Drew-Generated-by-GPT-6.3-Astra/releases/download/v1.0.0/The_Road_We_Drew.mp4)　 ·　 [**Offline bundle · 完整工程包**](https://github.com/mhsj894/The-Road-We-Drew-Generated-by-GPT-6.3-Astra/releases/download/v1.0.0/The_Road_We_Drew.zip)
+[**▶ Watch the film · 在线放映**](https://mhsj894.github.io/The-Road-We-Drew-Generated-by-GPT-6.3-Astra/)　 ·　 [**Original MP4 · 原版成片**](https://github.com/mhsj894/The-Road-We-Drew-Generated-by-GPT-6.3-Astra/releases/download/v2.0.0/The_Road_We_Drew.mp4)　 ·　 [**Offline bundle · 完整工程包**](https://github.com/mhsj894/The-Road-We-Drew-Generated-by-GPT-6.3-Astra/releases/download/v2.0.0/The_Road_We_Drew.zip)
 
 [![The Road We Drew](film/cover.jpg)](https://mhsj894.github.io/The-Road-We-Drew-Generated-by-GPT-6.3-Astra/)
 
@@ -10,11 +10,24 @@ A pelican pedals into empty space. As the road takes shape, five more riders joi
 
 一只线稿鹈鹕在空白里踩下踏板。道路从轮下延伸，沿途遇见的伙伴把一根线带进了暮色中的河岸小镇。
 
+## 六代同骑 · v2.0
+
+[![六代骑手与河岸的变化](review/lineup.jpg)](review/lineup.jpg)
+
+| 片中时刻 | 镜头 |
+| --- | --- |
+| [02:11](https://mhsj894.github.io/The-Road-We-Drew-Generated-by-GPT-6.3-Astra/#t=131.2) | 白羽、金黄喉囊和红丝带，镜头从河岸近景拉回水洼 |
+| [02:28](https://mhsj894.github.io/The-Road-We-Drew-Generated-by-GPT-6.3-Astra/#t=148) | 取下后架的灯，衔到另一辆车的前钩 |
+| [02:39](https://mhsj894.github.io/The-Road-We-Drew-Generated-by-GPT-6.3-Astra/#t=159.3) | 灰羽鹈鹕的眼周、喙脊和迎风的冠羽 |
+| [03:08](https://mhsj894.github.io/The-Road-We-Drew-Generated-by-GPT-6.3-Astra/#t=188.5) | 灯塔下，六代鹈鹕一起前进 |
+
+单击时间可定位到对应画面。选择「放映」后从该处继续，点重播可以回到开头。也可以查看[初版 v1.0.0](https://github.com/mhsj894/The-Road-We-Drew-Generated-by-GPT-6.3-Astra/releases/tag/v1.0.0)。
+
 ## 放映
 
-访问 [GitHub Pages](https://mhsj894.github.io/The-Road-We-Drew-Generated-by-GPT-6.3-Astra/) 可直接播放全片。下载 [Release](https://github.com/mhsj894/The-Road-We-Drew-Generated-by-GPT-6.3-Astra/releases/tag/v1.0.0) 中的完整工程包后，解压并双击 **index.html**，点击画面下方的「放映」。播放无需联网。空格暂停或继续，方向键前后跳转 5 秒，M 静音，F 全屏，Esc 退出全屏。片尾保留暖白画面，可点击左下角重映。
+访问 [GitHub Pages](https://mhsj894.github.io/The-Road-We-Drew-Generated-by-GPT-6.3-Astra/) 可直接播放全片。下载 [Release](https://github.com/mhsj894/The-Road-We-Drew-Generated-by-GPT-6.3-Astra/releases/tag/v2.0.0) 中的完整工程包后，解压并双击 **index.html**，点击画面下方的「放映」。播放无需联网。空格暂停或继续，方向键前后跳转 5 秒，M 静音，F 全屏，Esc 退出全屏。片尾保留暖白画面，可点击左下角重映。
 
-- **film/preview.mp4** 是仓库和 GitHub Pages 使用的 1080p 在线版，保留整条原声。克隆后可离线放映。
+- **film/preview.mp4** 是 Git 仓库和 GitHub Pages 使用的 1080p 在线版，保留整条原声。克隆后可离线放映。
 - **film/The_Road_We_Drew.mp4** 是可独立播放的正式成片，随 Release 提供。画面采用 H.264 High，声音采用 AAC-LC、48 kHz 双声道。
 - **render.html** 是独立的代码放映入口。直接打开后点击「放映」，它以本地音轨为时钟，逐帧绘制画面。需要启用硬件加速且支持 WebGL 2 的浏览器，实时帧率受设备性能影响。
 - **film/score.m4a** 为完整配乐、环境声及动作拟音混音。**film/cover.jpg** 为片外封面。
@@ -31,6 +44,8 @@ node tools/export.cjs
 
 只修改画面时可跳过第一行。运行 `node tools/preview.cjs` 可从正式 MP4 生成或更新网页预览版。第二行在无窗口 Edge 中按帧号除以 30 取样，使用 WebCodecs 的 AVC 编码器，把中间码流写到 review，合并音轨后覆盖正式 MP4，并完整解码验证。没有支持 AVC 编码的 Edge 时，可用已安装的 Chrome，在 PowerShell 中先执行 `$env:BROWSER = "chrome"`。重制封面可运行 `node tools/cover.cjs`。
 
+若要更改喙部纹理，编辑 `tools/skin.cjs`，运行 `node tools/skin.cjs` 生成 `src/pigment.js` 后再导出。项目已附上生成结果，无需任何参考图文件。
+
 ## 创作文件
 
 | 文件 | 作用 |
@@ -38,7 +53,11 @@ node tools/export.cjs
 | src/time.js | 统一秒表、打字、车速、汇入路线、镜头与接触时点 |
 | src/ink.js、puppet.js、paper.js | 屏幕、手绘轮廓、纸片角色、分层河岸 |
 | src/stage.js、valley.js | 透视摄影机、实例化几何、投影、反射、天空与城镇 |
-| src/riders.js、road.js | 三维角色、自行车、踏板与腿部关节、路面机关、灯具 |
+| src/riders.js、cycles.js | 低多边形角色、旅行自行车、链条、踏板和腿部关节 |
+| src/nature.js、profile.js | 后两代的颈部曲线、分层羽片、眼睛和上下喙，递灯时按灯环位置求解头部姿态 |
+| tools/skin.cjs、src/pigment.js | 生成并保存两片喙部曲面的颜色纹理，眼周、角质纹和喉囊细纹均由程序计算 |
+| src/road.js、surfaces.js | 路面、栈桥、洼水、灯具和小鸟，水洼采用局部涟漪与车轮倒影近似 |
+| src/optics.js | 以骑手为焦点的景深 |
 | src/project.js | 按音轨时间播放，按同一逻辑离线输出 |
 | tools/score.cjs | 固定种子的合成器、主题编配及拟音，无需外部采样 |
 
@@ -46,8 +65,12 @@ node tools/export.cjs
 
 ![Film stills · 影片选帧](review/storyboard.jpg)
 
+[递灯全景](review/relay.jpg) · [喙尖与灯环](review/contact.jpg) · [迎风特写](review/portrait.jpg) · [灯塔下的群像](review/group.jpg)
+
+运行 `node tools/contact.cjs` 可以按影片帧率检查 88 帧递灯动作，测量上喙末端和提环顶部的距离，并输出 12 张局部放大图。
+
 以下审片工具需要将 Release 原版 MP4 放入 `film/`，也可以先在本机重新导出。
 
-`node tools/proofs.cjs` 从正式成片重建审片图。`node tools/watch.cjs` 在 Edge 用正常速度播放至片尾并测试重播、暂停、静音。`node tools/verify.cjs` 比对代码放映与 MP4 的 30 个时点。不同设备的抗锯齿、字体和视频压缩会造成小幅像素差异。
+`node tools/proofs.cjs` 从正式成片重建审片图。`node tools/watch.cjs` 在 Edge 用正常速度播放至片尾并测试重播、暂停、静音。`node tools/verify.cjs` 比对代码放映与 MP4 的 32 个时点。运行 `node tools/lineup.cjs` 可从成片提取六代对比图。不同设备的抗锯齿、字体和视频压缩会造成小幅像素差异。
 
 可在 00:46、01:11、01:36、02:04、02:29 前后查看五次交接。03:01 至 03:11 是六代同骑的完整群像，随后角色同步淡去。
